@@ -73,6 +73,7 @@ footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align
 
 <section id="orcamento"><h2>Pede o teu orçamento</h2>
 <form id="f">
+<input id="origem" name="Origem" placeholder="De onde sais? (a tua cidade ou aeroporto) *" required>
 <select id="destino" name="Destino" required><option value="" selected>Para onde queres ir? *</option><optgroup label="Portugal"><option value="Lisboa">Lisboa</option><option value="Fátima">Fátima</option><option value="Açores">Açores</option><option value="Madeira">Madeira</option><option value="Gerês">Gerês</option><option value="Vale do Douro">Vale do Douro</option><option value="Serra da Estrela">Serra da Estrela</option><option value="Alqueva">Alqueva</option><option value="Costa Vicentina">Costa Vicentina</option></optgroup><optgroup label="Europa"><option value="Paris">Paris</option><option value="Roma">Roma</option><option value="Barcelona">Barcelona</option><option value="Londres">Londres</option><option value="Amesterdão">Amesterdão</option><option value="Praga">Praga</option><option value="Viena">Viena</option></optgroup><option value="Outro">Outro destino…</option></select><input id="destino-outro" placeholder="Escreve o destino que procuras *" style="display:none">
 <div class="dates"><label>Data de ida *<input id="data-ida" name="Data de ida" type="date" required></label><label>Data de volta *<input id="data-volta" name="Data de volta" type="date" required></label></div>
 <input id="pessoas" name="Número de pessoas" placeholder="N.º de pessoas *" inputmode="numeric" required>
@@ -125,7 +126,7 @@ function destinoValor(){return destinoEl.value==='Outro'?destinoOutroEl.value.tr
 destinoEl.addEventListener('change',()=>{const outro=destinoEl.value==='Outro';destinoOutroEl.style.display=outro?'':'none';if(outro)destinoOutroEl.focus();updateSend();});
 destinoOutroEl.addEventListener('input',updateSend);
 document.querySelectorAll('[data-dest]').forEach(a=>a.onclick=()=>{destinoEl.value=a.dataset.dest;destinoOutroEl.style.display='none';updateSend();});
-const requiredIds=['data-ida','data-volta','pessoas','nome','telemovel','email'];
+const requiredIds=['origem','data-ida','data-volta','pessoas','nome','telemovel','email'];
 const sendBtn=document.getElementById('send');
 const idaEl=document.getElementById('data-ida');
 const voltaEl=document.getElementById('data-volta');
@@ -181,6 +182,7 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();
  const dados={
   _subject:'Novo pedido de orçamento — '+destinoValor()+' ('+v('nome')+')',
   name:v('nome'),
+  Origem:v('origem'),
   Destino:destinoValor(),
   'Data de ida':fmt('data-ida'),
   'Data de volta':fmt('data-volta'),
