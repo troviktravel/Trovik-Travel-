@@ -74,8 +74,7 @@ footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align
 <section id="orcamento"><h2>Pede o teu orçamento</h2>
 <form id="f">
 <label>De onde sais? *<span class="sugestoes"><input id="origem" name="Origem" placeholder="Começa a escrever a tua cidade…" autocomplete="off" required><span class="sugestoes-lista" id="cidades-origem"></span></span></label>
-<label>Para onde queres ir? *<select id="destino" name="Destino" required><option value="" selected>Escolhe o destino</option><optgroup label="Portugal"><option value="Lisboa">Lisboa</option><option value="Porto">Porto</option><option value="Sintra">Sintra</option><option value="Coimbra">Coimbra</option><option value="Braga">Braga</option><option value="Évora">Évora</option><option value="Algarve">Algarve</option><option value="Açores">Açores</option><option value="Madeira">Madeira</option><option value="Gerês">Gerês</option><option value="Vale do Douro">Vale do Douro</option></optgroup><optgroup label="Europa"><option value="França">França</option><option value="Itália">Itália</option><option value="Espanha">Espanha</option><option value="Reino Unido">Reino Unido</option><option value="Países Baixos">Países Baixos</option><option value="Chéquia">Chéquia</option><option value="Áustria">Áustria</option></optgroup><option value="Outro">Outro destino…</option></select><input id="destino-outro" placeholder="Escreve o destino que procuras" style="display:none">
-<input id="destino-lugar" placeholder="Onde queres ir nesse país? (cidade ou lugar) *" style="display:none"></label>
+<label>Para onde queres ir? *<span class="sugestoes"><input id="destino" name="Destino" placeholder="Começa a escrever a cidade ou país…" autocomplete="off" required><span class="sugestoes-lista" id="cidades-destino"></span></span></label>
 <div class="dates"><label>Data de ida *<input id="data-ida" name="Data de ida" type="date" required></label><label>Data de volta *<input id="data-volta" name="Data de volta" type="date" required></label></div>
 <div class="dates"><label>Adultos (18+ anos) *<select id="adultos" name="Adultos" required><option value="" selected>Quantos adultos (18+ anos)? *</option><option value="1">1 adulto(s)</option><option value="2">2 adulto(s)</option><option value="3">3 adulto(s)</option><option value="4">4 adulto(s)</option><option value="5">5 adulto(s)</option><option value="6">6 adulto(s)</option><option value="7">7 adulto(s)</option><option value="8">8 adulto(s)</option><option value="9">9 adulto(s)</option><option value="10">10 adulto(s)</option></select></label><label>Crianças (0-17 anos) *<select id="criancas" name="Crianças" required><option value="" selected>Quantas crianças (0-17 anos)? *</option><option value="0">0 criança(s)</option><option value="1">1 criança(s)</option><option value="2">2 criança(s)</option><option value="3">3 criança(s)</option><option value="4">4 criança(s)</option><option value="5">5 criança(s)</option><option value="6">6 criança(s)</option><option value="7">7 criança(s)</option><option value="8">8 criança(s)</option><option value="9">9 criança(s)</option><option value="10">10 criança(s)</option></select></label></div>
 <label>O teu nome e apelido *<input id="nome" name="Nome e apelido" placeholder="Nome e apelido" required></label>
@@ -122,15 +121,10 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#cards .card').forEach(c=>c.style.display=(f==='todos'||c.dataset.cat.includes(f))?'':'none');
 });
 const destinoEl=document.getElementById('destino');
-const destinoOutroEl=document.getElementById('destino-outro');
-const destinoLugarEl=document.getElementById('destino-lugar');
-const paisesEuropa=['França','Itália','Espanha','Reino Unido','Países Baixos','Chéquia','Áustria'];
-function destinoValor(){if(destinoEl.value==='Outro')return destinoOutroEl.value.trim();if(paisesEuropa.includes(destinoEl.value)&&destinoLugarEl.value.trim())return destinoLugarEl.value.trim()+', '+destinoEl.value;return destinoEl.value;}
-function destinoOk(){if(!destinoEl.value)return false;if(destinoEl.value==='Outro')return destinoOutroEl.value.trim()!=='';if(paisesEuropa.includes(destinoEl.value))return destinoLugarEl.value.trim()!=='';return true;}
-destinoEl.addEventListener('change',()=>{const outro=destinoEl.value==='Outro';const pais=paisesEuropa.includes(destinoEl.value);destinoOutroEl.style.display=outro?'':'none';destinoLugarEl.style.display=pais?'':'none';if(pais)destinoLugarEl.placeholder='Onde queres ir em '+destinoEl.value+'? (cidade ou lugar)';if(outro)destinoOutroEl.focus();if(pais)destinoLugarEl.focus();updateSend();});
-destinoOutroEl.addEventListener('input',updateSend);
-destinoLugarEl.addEventListener('input',updateSend);
-document.querySelectorAll('[data-dest]').forEach(a=>a.onclick=()=>{destinoEl.value=a.dataset.dest;destinoOutroEl.style.display='none';const pais=paisesEuropa.includes(destinoEl.value);destinoLugarEl.style.display=pais?'':'none';if(pais)destinoLugarEl.placeholder='Onde queres ir em '+destinoEl.value+'? (cidade ou lugar)';updateSend();});
+function destinoValor(){return destinoEl.value.trim();}
+function destinoOk(){return destinoEl.value.trim()!=='';}
+destinoEl.addEventListener('input',updateSend);
+document.querySelectorAll('[data-dest]').forEach(a=>a.onclick=()=>{destinoEl.value=a.dataset.dest;updateSend();});
 const requiredIds=['origem','data-ida','data-volta','adultos','criancas','nome','telemovel','email'];
 const sendBtn=document.getElementById('send');
 const idaEl=document.getElementById('data-ida');
@@ -160,42 +154,44 @@ const janelaPriv=document.getElementById('janela-privacidade');
 document.getElementById('abrir-privacidade').addEventListener('click',function(e){e.preventDefault();janelaPriv.showModal();});
 document.getElementById('fechar-privacidade').addEventListener('click',function(){janelaPriv.close();});
 updateSend();
-// Sugestões de cidades do mundo no campo de origem (OpenStreetMap)
-const origemEl=document.getElementById('origem');
-const cidadesEl=document.getElementById('cidades-origem');
-let origemTimer=null;
-function fecharCidades(){cidadesEl.style.display='none';cidadesEl.innerHTML='';}
-origemEl.addEventListener('input',()=>{
- clearTimeout(origemTimer);
- const q=origemEl.value.trim();
- if(q.length<2){fecharCidades();return;}
- origemTimer=setTimeout(async()=>{
-  try{
-   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&accept-language=pt&q='+encodeURIComponent(q));
-   const dados=await r.json();
-   const vistos=new Set();
-   const rotulos=[];
-   dados.forEach(d=>{
-    const a=d.address||{};
-    const cidade=a.city||a.town||a.village||a.municipality||d.name;
-    const pais=a.country||'';
-    const rotulo=cidade+(pais?', '+pais:'');
-    if(cidade&&!vistos.has(rotulo)){vistos.add(rotulo);rotulos.push(rotulo);}
-   });
-   if(!rotulos.length){fecharCidades();return;}
-   cidadesEl.innerHTML='';
-   rotulos.slice(0,6).forEach(rotulo=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.textContent='📍 '+rotulo;
-    b.addEventListener('click',()=>{origemEl.value=rotulo;fecharCidades();updateSend();origemEl.focus();});
-    cidadesEl.appendChild(b);
-   });
-   cidadesEl.style.display='block';
-  }catch(e){fecharCidades();}
- },350);
-});
-document.addEventListener('click',e=>{if(!cidadesEl.contains(e.target)&&e.target!==origemEl)fecharCidades();});
+// Sugestões de cidades do mundo (OpenStreetMap) — De onde e Para onde
+function ligarSugestoesCidades(inputId, listaId){
+ const input=document.getElementById(inputId);
+ const lista=document.getElementById(listaId);
+ let timer=null;
+ function fechar(){lista.style.display='none';lista.innerHTML='';}
+ input.addEventListener('input',()=>{
+  clearTimeout(timer);
+  const q=input.value.trim();
+  if(q.length<2){fechar();return;}
+  timer=setTimeout(async()=>{
+   try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&accept-language=pt&q='+encodeURIComponent(q));
+    const dados=await r.json();
+    const vistos=new Set();const rotulos=[];
+    dados.forEach(d=>{
+     const a=d.address||{};
+     const cidade=a.city||a.town||a.village||a.municipality||a.state||d.name;
+     const pais=a.country||'';
+     const rotulo=cidade+(pais&&cidade!==pais?', '+pais:'');
+     if(cidade&&!vistos.has(rotulo)){vistos.add(rotulo);rotulos.push(rotulo);}
+    });
+    if(!rotulos.length){fechar();return;}
+    lista.innerHTML='';
+    rotulos.slice(0,6).forEach(rotulo=>{
+     const b=document.createElement('button');
+     b.type='button';b.textContent='📍 '+rotulo;
+     b.addEventListener('click',()=>{input.value=rotulo;fechar();updateSend();input.focus();});
+     lista.appendChild(b);
+    });
+    lista.style.display='block';
+   }catch(e){fechar();}
+  },350);
+ });
+ document.addEventListener('click',e=>{if(!lista.contains(e.target)&&e.target!==input)fechar();});
+}
+ligarSugestoesCidades('origem','cidades-origem');
+ligarSugestoesCidades('destino','cidades-destino');
 const FORMSPREE_ENDPOINT='https://formspree.io/f/xnpvzano';
 const statusEl=document.getElementById('form-status');
 function showStatus(type,text){statusEl.className='form-status '+type;statusEl.textContent=text;}
@@ -204,7 +200,7 @@ document.getElementById('wa-alt').addEventListener('click',function(){
  const fmt=id=>{if(!v(id))return '';const[a,m,d]=v(id).split('-');return d+'/'+m+'/'+a;};
  const completo=destinoOk()&&requiredIds.every(id=>v(id)!=='');
  const t=completo
-  ? 'Olá Trovik Travel! Queria pedir um orçamento.\nDestino: '+v('destino')+'\nDatas: '+fmt('data-ida')+' a '+fmt('data-volta')+'\nAdultos: '+v('adultos')+'\nCrianças: '+v('criancas')+'\nNome: '+v('nome')+'\nTelemóvel/WhatsApp: '+v('telemovel')+'\nEmail: '+v('email')+'\nQuer incluir: '+[...document.querySelectorAll('input[name="incluir"]:checked')].map(i=>i.value).join(', ')+'\nOrçamento máximo: '+(document.querySelector('input[name="orcamento"]:checked')||{}).value+(v('msg')?'\nO que procura: '+v('msg'):'')
+  ? 'Olá Trovik Travel! Queria pedir um orçamento.\nDe: '+v('origem')+'\nPara: '+v('destino')+'\nDatas: '+fmt('data-ida')+' a '+fmt('data-volta')+'\nAdultos: '+v('adultos')+'\nCrianças: '+v('criancas')+'\nNome: '+v('nome')+'\nTelemóvel/WhatsApp: '+v('telemovel')+'\nEmail: '+v('email')+'\nQuer incluir: '+[...document.querySelectorAll('input[name="incluir"]:checked')].map(i=>i.value).join(', ')+'\nOrçamento máximo: '+(document.querySelector('input[name="orcamento"]:checked')||{}).value+(v('msg')?'\nO que procura: '+v('msg'):'')
   : 'Olá Trovik Travel! Queria pedir um orçamento.';
  this.href='https://wa.me/351911065467?text='+encodeURIComponent(t);
 });
