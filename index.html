@@ -21,7 +21,7 @@ section{width:100%;max-width:none;margin:0;padding:52px clamp(16px,4vw,64px)} h2
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;width:100%}
 .step{background:#fff;border-radius:16px;padding:20px}.step b{color:var(--gold);font-size:26px}
 form{background:#fff;border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(980px,100%);margin:auto}form>*{min-width:0}
-input,textarea{padding:12px;border:1px solid #ccd;border-radius:10px;font:inherit;width:100%;min-width:0}
+input,textarea,select{padding:12px;border:1px solid #ccd;border-radius:10px;font:inherit;width:100%;min-width:0;background:#fff}
 form button{background:var(--navy);color:#fff;border:0;padding:14px;border-radius:999px;font-weight:700;cursor:pointer}
 .sel-group{margin:14px 0 4px;text-align:left}.sel-group p{margin:0 0 8px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;border:1px solid #c9a227;border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none}.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.chip:has(input:checked){background:#c9a227;color:#0a1f44;font-weight:700}.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;text-align:left;cursor:pointer}.consent input{width:auto;margin-top:3px}.janela-privacidade{border:0;border-radius:16px;width:92vw;max-width:560px;max-height:85vh;overflow:auto;padding:26px;color:var(--ink)}.janela-privacidade::backdrop{background:rgba(11,35,64,.55)}.btn-fechar{background:var(--navy);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:14px}.form-status{display:none;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45}.form-status.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #b7e4c7}.form-status.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c0}.wa-alt{display:block;text-align:center;border:1px solid var(--navy);color:var(--navy);padding:12px;border-radius:999px;font-weight:700;text-decoration:none}.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}@media(max-width:520px){.dates{grid-template-columns:1fr}}
 footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align:center} footer a{color:var(--gold)}
@@ -73,7 +73,7 @@ footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align
 
 <section id="orcamento"><h2>Pede o teu orçamento</h2>
 <form id="f">
-<input id="destino" name="Destino" placeholder="Para onde queres ir? *" required>
+<select id="destino" name="Destino" required><option value="" selected>Para onde queres ir? *</option><optgroup label="Portugal"><option value="Lisboa">Lisboa</option><option value="Fátima">Fátima</option><option value="Açores">Açores</option><option value="Madeira">Madeira</option><option value="Gerês">Gerês</option><option value="Vale do Douro">Vale do Douro</option><option value="Serra da Estrela">Serra da Estrela</option><option value="Alqueva">Alqueva</option><option value="Costa Vicentina">Costa Vicentina</option></optgroup><optgroup label="Europa"><option value="Paris">Paris</option><option value="Roma">Roma</option><option value="Barcelona">Barcelona</option><option value="Londres">Londres</option><option value="Amesterdão">Amesterdão</option><option value="Praga">Praga</option><option value="Viena">Viena</option></optgroup><option value="Outro">Outro destino…</option></select><input id="destino-outro" placeholder="Escreve o destino que procuras *" style="display:none">
 <div class="dates"><label>Data de ida *<input id="data-ida" name="Data de ida" type="date" required></label><label>Data de volta *<input id="data-volta" name="Data de volta" type="date" required></label></div>
 <input id="pessoas" name="Número de pessoas" placeholder="N.º de pessoas *" inputmode="numeric" required>
 <input id="nome" name="Nome e apelido" placeholder="O teu nome e apelido *" required>
@@ -119,8 +119,13 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
  const f=b.dataset.f;
  document.querySelectorAll('#cards .card').forEach(c=>c.style.display=(f==='todos'||c.dataset.cat.includes(f))?'':'none');
 });
-document.querySelectorAll('[data-dest]').forEach(a=>a.onclick=()=>{const d=document.getElementById('destino');d.value=a.dataset.dest;d.dispatchEvent(new Event('input'));});
-const requiredIds=['destino','data-ida','data-volta','pessoas','nome','telemovel','email'];
+const destinoEl=document.getElementById('destino');
+const destinoOutroEl=document.getElementById('destino-outro');
+function destinoValor(){return destinoEl.value==='Outro'?destinoOutroEl.value.trim():destinoEl.value;}
+destinoEl.addEventListener('change',()=>{const outro=destinoEl.value==='Outro';destinoOutroEl.style.display=outro?'':'none';if(outro)destinoOutroEl.focus();updateSend();});
+destinoOutroEl.addEventListener('input',updateSend);
+document.querySelectorAll('[data-dest]').forEach(a=>a.onclick=()=>{destinoEl.value=a.dataset.dest;destinoOutroEl.style.display='none';updateSend();});
+const requiredIds=['data-ida','data-volta','pessoas','nome','telemovel','email'];
 const sendBtn=document.getElementById('send');
 const idaEl=document.getElementById('data-ida');
 const voltaEl=document.getElementById('data-volta');
@@ -137,7 +142,8 @@ function updateSend(){
  const incluirOk=document.querySelectorAll('input[name="incluir"]:checked').length>0;
  const orcOk=!!document.querySelector('input[name="orcamento"]:checked');
  const consentOk=document.getElementById('consentimento').checked;
- const ok=datasOk&&emailOk&&telOk&&nomeOk&&incluirOk&&orcOk&&consentOk&&requiredIds.every(id=>document.getElementById(id).value.trim()!=='');
+ const destinoOk=destinoValor()!=='';
+ const ok=datasOk&&emailOk&&telOk&&nomeOk&&incluirOk&&orcOk&&consentOk&&destinoOk&&requiredIds.every(id=>document.getElementById(id).value.trim()!=='');
  sendBtn.disabled=!ok;
  sendBtn.style.opacity=ok?'1':'.45';
  sendBtn.style.cursor=ok?'pointer':'not-allowed';
@@ -154,7 +160,7 @@ function showStatus(type,text){statusEl.className='form-status '+type;statusEl.t
 document.getElementById('wa-alt').addEventListener('click',function(){
  const v=id=>document.getElementById(id).value.trim();
  const fmt=id=>{if(!v(id))return '';const[a,m,d]=v(id).split('-');return d+'/'+m+'/'+a;};
- const completo=requiredIds.every(id=>v(id)!=='');
+ const completo=destinoValor()!==''&&requiredIds.every(id=>v(id)!=='');
  const t=completo
   ? 'Olá Trovik Travel! Queria pedir um orçamento.\nDestino: '+v('destino')+'\nDatas: '+fmt('data-ida')+' a '+fmt('data-volta')+'\nPessoas: '+v('pessoas')+'\nNome: '+v('nome')+'\nTelemóvel/WhatsApp: '+v('telemovel')+'\nEmail: '+v('email')+'\nQuer incluir: '+[...document.querySelectorAll('input[name="incluir"]:checked')].map(i=>i.value).join(', ')+'\nOrçamento máximo: '+(document.querySelector('input[name="orcamento"]:checked')||{}).value+(v('msg')?'\nO que procura: '+v('msg'):'')
   : 'Olá Trovik Travel! Queria pedir um orçamento.';
@@ -173,9 +179,9 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();
  if(!document.getElementById('consentimento').checked){alert('Aceita o aviso de privacidade para enviares o pedido.');return;}
  const fmt=id=>{const[a,m,d]=v(id).split('-');return d+'/'+m+'/'+a;};
  const dados={
-  _subject:'Novo pedido de orçamento — '+v('destino')+' ('+v('nome')+')',
+  _subject:'Novo pedido de orçamento — '+destinoValor()+' ('+v('nome')+')',
   name:v('nome'),
-  Destino:v('destino'),
+  Destino:destinoValor(),
   'Data de ida':fmt('data-ida'),
   'Data de volta':fmt('data-volta'),
   'Número de pessoas':v('pessoas'),
