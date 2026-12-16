@@ -23,7 +23,7 @@ section{width:100%;max-width:none;margin:0;padding:52px clamp(16px,4vw,64px)} h2
 form{background:#fff;border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(980px,100%);margin:auto}form>*{min-width:0}
 input,textarea,select{padding:12px;border:1px solid #ccd;border-radius:10px;font:inherit;width:100%;min-width:0;background:#fff}
 form button{background:var(--navy);color:#fff;border:0;padding:14px;border-radius:999px;font-weight:700;cursor:pointer}
-.sel-group{margin:14px 0 4px;text-align:left}.sel-group p{margin:0 0 8px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;border:1px solid #c9a227;border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none}.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.chip:has(input:checked){background:#c9a227;color:#0a1f44;font-weight:700}.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;text-align:left;cursor:pointer}.consent input{width:auto;margin-top:3px}.janela-privacidade{border:0;border-radius:16px;width:92vw;max-width:560px;max-height:85vh;overflow:auto;padding:26px;color:var(--ink)}.janela-privacidade::backdrop{background:rgba(11,35,64,.55)}.btn-fechar{background:var(--navy);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:14px}.form-status{display:none;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45}.form-status.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #b7e4c7}.form-status.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c0}.wa-alt{display:block;text-align:center;border:1px solid var(--navy);color:var(--navy);padding:12px;border-radius:999px;font-weight:700;text-decoration:none}form label{display:block;font-weight:650;color:var(--navy)}form label input,form label select{margin-top:6px;font-weight:400;color:var(--ink)}.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}@media(max-width:520px){.dates{grid-template-columns:1fr}}
+.sel-group{margin:14px 0 4px;text-align:left}.sel-group p{margin:0 0 8px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;border:1px solid #c9a227;border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none}.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.chip:has(input:checked){background:#c9a227;color:#0a1f44;font-weight:700}.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;text-align:left;cursor:pointer}.consent input{width:auto;margin-top:3px}.janela-privacidade{border:0;border-radius:16px;width:92vw;max-width:560px;max-height:85vh;overflow:auto;padding:26px;color:var(--ink)}.janela-privacidade::backdrop{background:rgba(11,35,64,.55)}.btn-fechar{background:var(--navy);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:14px}.form-status{display:none;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45}.form-status.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #b7e4c7}.form-status.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c0}.wa-alt{display:block;text-align:center;border:1px solid var(--navy);color:var(--navy);padding:12px;border-radius:999px;font-weight:700;text-decoration:none}form label{display:block;font-weight:650;color:var(--navy)}form label input,form label select{margin-top:6px;font-weight:400;color:var(--ink)}.sugestoes{position:relative}.sugestoes-lista{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #d8d2c4;border-radius:12px;box-shadow:0 14px 34px rgba(10,37,64,.18);overflow:hidden;z-index:30;display:none}.sugestoes-lista button{display:block;width:100%;text-align:left;background:#fff;border:0;padding:12px 14px;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}.sugestoes-lista button:hover,.sugestoes-lista button:focus{background:#f6efdd}.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}@media(max-width:520px){.dates{grid-template-columns:1fr}}
 footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align:center} footer a{color:var(--gold)}
 .note{font-size:13px;opacity:.75}
 @media(max-width:640px){nav a:not(.cta){display:none}header{padding:12px 16px}.hero{min-height:calc(100svh - 58px);padding:40px 18px}h1{font-size:38px}section{padding:40px 16px}.grid{grid-template-columns:1fr}.card img{height:210px}.steps{grid-template-columns:1fr}form{padding:18px}.btn{display:block;margin:8px auto;max-width:320px}}
@@ -73,7 +73,7 @@ footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align
 
 <section id="orcamento"><h2>Pede o teu orçamento</h2>
 <form id="f">
-<label>De onde sais? *<input id="origem" name="Origem" placeholder="Começa a escrever a tua cidade…" list="cidades-origem" autocomplete="off" required><datalist id="cidades-origem"></datalist></label>
+<label>De onde sais? *<span class="sugestoes"><input id="origem" name="Origem" placeholder="Começa a escrever a tua cidade…" autocomplete="off" required><span class="sugestoes-lista" id="cidades-origem"></span></span></label>
 <label>Para onde queres ir? *<select id="destino" name="Destino" required><option value="" selected>Escolhe o destino</option><optgroup label="Portugal"><option value="Lisboa">Lisboa</option><option value="Fátima">Fátima</option><option value="Açores">Açores</option><option value="Madeira">Madeira</option><option value="Gerês">Gerês</option><option value="Vale do Douro">Vale do Douro</option><option value="Serra da Estrela">Serra da Estrela</option><option value="Alqueva">Alqueva</option><option value="Costa Vicentina">Costa Vicentina</option></optgroup><optgroup label="Europa"><option value="França">França</option><option value="Itália">Itália</option><option value="Espanha">Espanha</option><option value="Reino Unido">Reino Unido</option><option value="Países Baixos">Países Baixos</option><option value="Chéquia">Chéquia</option><option value="Áustria">Áustria</option></optgroup><option value="Outro">Outro destino…</option></select><input id="destino-outro" placeholder="Escreve o destino que procuras" style="display:none">
 <input id="destino-lugar" placeholder="Onde queres ir nesse país? (cidade ou lugar) *" style="display:none"></label>
 <div class="dates"><label>Data de ida *<input id="data-ida" name="Data de ida" type="date" required></label><label>Data de volta *<input id="data-volta" name="Data de volta" type="date" required></label></div>
@@ -164,27 +164,38 @@ updateSend();
 const origemEl=document.getElementById('origem');
 const cidadesEl=document.getElementById('cidades-origem');
 let origemTimer=null;
+function fecharCidades(){cidadesEl.style.display='none';cidadesEl.innerHTML='';}
 origemEl.addEventListener('input',()=>{
  clearTimeout(origemTimer);
  const q=origemEl.value.trim();
- if(q.length<2){cidadesEl.innerHTML='';return;}
+ if(q.length<2){fecharCidades();return;}
  origemTimer=setTimeout(async()=>{
   try{
-   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&accept-language=pt&q='+encodeURIComponent(q));
+   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&accept-language=pt&q='+encodeURIComponent(q));
    const dados=await r.json();
    const vistos=new Set();
-   cidadesEl.innerHTML=dados.map(d=>{
+   const rotulos=[];
+   dados.forEach(d=>{
     const a=d.address||{};
     const cidade=a.city||a.town||a.village||a.municipality||d.name;
     const pais=a.country||'';
     const rotulo=cidade+(pais?', '+pais:'');
-    if(!cidade||vistos.has(rotulo))return '';
-    vistos.add(rotulo);
-    return '<option value="'+rotulo.replace(/"/g,'&quot;')+'">';
-   }).join('');
-  }catch(e){}
+    if(cidade&&!vistos.has(rotulo)){vistos.add(rotulo);rotulos.push(rotulo);}
+   });
+   if(!rotulos.length){fecharCidades();return;}
+   cidadesEl.innerHTML='';
+   rotulos.slice(0,6).forEach(rotulo=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent='📍 '+rotulo;
+    b.addEventListener('click',()=>{origemEl.value=rotulo;fecharCidades();updateSend();origemEl.focus();});
+    cidadesEl.appendChild(b);
+   });
+   cidadesEl.style.display='block';
+  }catch(e){fecharCidades();}
  },350);
 });
+document.addEventListener('click',e=>{if(!cidadesEl.contains(e.target)&&e.target!==origemEl)fecharCidades();});
 const FORMSPREE_ENDPOINT='https://formspree.io/f/xnpvzano';
 const statusEl=document.getElementById('form-status');
 function showStatus(type,text){statusEl.className='form-status '+type;statusEl.textContent=text;}
