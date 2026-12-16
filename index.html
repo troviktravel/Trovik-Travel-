@@ -24,7 +24,7 @@ section{width:100%;max-width:none;margin:0;padding:52px clamp(16px,4vw,64px)} h2
 form{background:#fff;border-radius:16px;padding:22px;display:grid;gap:12px;width:min(980px,100%);margin:auto}
 input,textarea{padding:12px;border:1px solid #ccd;border-radius:10px;font:inherit;width:100%}
 form button{background:var(--navy);color:#fff;border:0;padding:14px;border-radius:999px;font-weight:700;cursor:pointer}
-.sel-group{margin:14px 0 4px;text-align:left}.sel-group p{margin:0 0 8px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #c9a227;border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none}.chip input{position:absolute;opacity:0;pointer-events:none}.chip:has(input:checked){background:#c9a227;color:#0a1f44;font-weight:700}.form-status{display:none;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45}.form-status.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #b7e4c7}.form-status.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c0}.wa-alt{display:block;text-align:center;border:1px solid var(--navy);color:var(--navy);padding:12px;border-radius:999px;font-weight:700;text-decoration:none}.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}@media(max-width:520px){.dates{grid-template-columns:1fr}}
+.sel-group{margin:14px 0 4px;text-align:left}.sel-group p{margin:0 0 8px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #c9a227;border-radius:999px;padding:8px 14px;cursor:pointer;user-select:none}.chip input{position:absolute;opacity:0;pointer-events:none}.chip:has(input:checked){background:#c9a227;color:#0a1f44;font-weight:700}.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;text-align:left;cursor:pointer}.consent input{width:auto;margin-top:3px}.form-status{display:none;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45}.form-status.ok{display:block;background:#e9f7ee;color:#14532d;border:1px solid #b7e4c7}.form-status.err{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f5c2c0}.wa-alt{display:block;text-align:center;border:1px solid var(--navy);color:var(--navy);padding:12px;border-radius:999px;font-weight:700;text-decoration:none}.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}@media(max-width:520px){.dates{grid-template-columns:1fr}}
 footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align:center} footer a{color:var(--gold)}
 .note{font-size:13px;opacity:.75}
 </style></head><body>
@@ -94,14 +94,24 @@ footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align
 </div></div>
 <textarea id="msg" name="O que procura" rows="3" placeholder="O que gostarias de procurar? Conta-nos mais sobre a viagem (opcional)"></textarea>
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<label class="consent"><input type="checkbox" id="consentimento" required> Li e aceito o <a href="#privacidade">aviso de privacidade</a>: os meus dados serão usados apenas para responder a este pedido de orçamento. *</label>
 <button id="send" type="submit" disabled style="opacity:.45;cursor:not-allowed">Enviar pedido</button>
 <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 <a id="wa-alt" class="wa-alt" href="https://wa.me/351911065467" target="_blank" rel="noopener">Ou falar já no WhatsApp</a>
 <p class="note">Ao enviar, o pedido vai automaticamente para o email da Trovik Travel e respondemos para o email e telemóvel que deixares. Também podes escrever para <a href="mailto:troviktravel@yahoo.com">troviktravel@yahoo.com</a>.</p>
 </form></section>
 
+<section id="privacidade"><h2>Aviso de privacidade</h2>
+<p><strong>Quem trata os teus dados:</strong> Trovik Travel, Gaia, Portugal — <a href="mailto:troviktravel@yahoo.com">troviktravel@yahoo.com</a>.</p>
+<p><strong>Que dados recolhemos:</strong> os que preencheres no formulário de orçamento (nome e apelido, telemóvel/WhatsApp, email, destino, datas, número de pessoas, o que queres incluir, orçamento máximo e a tua mensagem).</p>
+<p><strong>Para quê:</strong> apenas para preparar e responder ao teu pedido de orçamento e, se avançares connosco, para tratar da tua viagem. Não vendemos nem partilhamos os teus dados para marketing de terceiros.</p>
+<p><strong>Quem nos ajuda a receber o pedido:</strong> o formulário é processado pelo serviço Formspree, que nos entrega o pedido por email de forma encriptada (HTTPS). Os dados ficam guardados na nossa conta Formspree e na nossa caixa de email.</p>
+<p><strong>Durante quanto tempo:</strong> só o tempo necessário para responder ao pedido e tratar da viagem. Depois disso, apagamos os dados que já não forem precisos.</p>
+<p><strong>Os teus direitos:</strong> podes pedir a qualquer momento o acesso, a correção ou o apagamento dos teus dados, escrevendo para <a href="mailto:troviktravel@yahoo.com">troviktravel@yahoo.com</a>.</p>
+</section>
+
 <footer id="contactos"><p><strong>Trovik Travel</strong> · Gaia, Portugal</p>
-<p><a href="mailto:troviktravel@yahoo.com">troviktravel@yahoo.com</a> · <a href="https://wa.me/351911065467">+351 911 065 467</a> · <a href="https://www.instagram.com/troviktravel_/" target="_blank" rel="noopener">@troviktravel_</a></p>
+<p><a href="mailto:troviktravel@yahoo.com">troviktravel@yahoo.com</a> · <a href="https://wa.me/351911065467">+351 911 065 467</a> · <a href="https://www.instagram.com/troviktravel_/" target="_blank" rel="noopener">@troviktravel_</a> · <a href="#privacidade">Privacidade</a></p>
 <p class="note">Termos e condições · Política de privacidade</p></footer>
 
 <script>
@@ -127,7 +137,8 @@ function updateSend(){
  const nomeOk=document.getElementById('nome').value.trim().split(/\s+/).filter(parte=>parte.length>=2).length>=2;
  const incluirOk=document.querySelectorAll('input[name="incluir"]:checked').length>0;
  const orcOk=!!document.querySelector('input[name="orcamento"]:checked');
- const ok=datasOk&&emailOk&&telOk&&nomeOk&&incluirOk&&orcOk&&requiredIds.every(id=>document.getElementById(id).value.trim()!=='');
+ const consentOk=document.getElementById('consentimento').checked;
+ const ok=datasOk&&emailOk&&telOk&&nomeOk&&incluirOk&&orcOk&&consentOk&&requiredIds.every(id=>document.getElementById(id).value.trim()!=='');
  sendBtn.disabled=!ok;
  sendBtn.style.opacity=ok?'1':'.45';
  sendBtn.style.cursor=ok?'pointer':'not-allowed';
@@ -157,6 +168,7 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();
  if(v('nome').split(/\s+/).filter(parte=>parte.length>=2).length<2){document.getElementById('nome').focus();alert('Escreve o teu nome e apelido.');return;}
  if(document.querySelectorAll('input[name="incluir"]:checked').length===0){alert('Seleciona o que queres incluir: voos, hotel e/ou atividades.');return;}
  if(!document.querySelector('input[name="orcamento"]:checked')){alert('Seleciona o teu orçamento máximo.');return;}
+ if(!document.getElementById('consentimento').checked){alert('Aceita o aviso de privacidade para enviares o pedido.');return;}
  const fmt=id=>{const[a,m,d]=v(id).split('-');return d+'/'+m+'/'+a;};
  const dados={
   _subject:'Novo pedido de orçamento — '+v('destino')+' ('+v('nome')+')',
