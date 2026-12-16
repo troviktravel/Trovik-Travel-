@@ -73,7 +73,7 @@ footer{width:100%;background:var(--navy);color:#fff;padding:30px 20px;text-align
 
 <section id="orcamento"><h2>Pede o teu orçamento</h2>
 <form id="f">
-<label>De onde sais? *<input id="origem" name="Origem" placeholder="A tua cidade ou aeroporto" required></label>
+<label>De onde sais? *<input id="origem" name="Origem" placeholder="Começa a escrever a tua cidade…" list="cidades-origem" autocomplete="off" required><datalist id="cidades-origem"></datalist></label>
 <label>Para onde queres ir? *<select id="destino" name="Destino" required><option value="" selected>Escolhe o destino</option><optgroup label="Portugal"><option value="Lisboa">Lisboa</option><option value="Fátima">Fátima</option><option value="Açores">Açores</option><option value="Madeira">Madeira</option><option value="Gerês">Gerês</option><option value="Vale do Douro">Vale do Douro</option><option value="Serra da Estrela">Serra da Estrela</option><option value="Alqueva">Alqueva</option><option value="Costa Vicentina">Costa Vicentina</option></optgroup><optgroup label="Europa"><option value="França">França</option><option value="Itália">Itália</option><option value="Espanha">Espanha</option><option value="Reino Unido">Reino Unido</option><option value="Países Baixos">Países Baixos</option><option value="Chéquia">Chéquia</option><option value="Áustria">Áustria</option></optgroup><option value="Outro">Outro destino…</option></select><input id="destino-outro" placeholder="Escreve o destino que procuras" style="display:none">
 <input id="destino-lugar" placeholder="Onde queres ir nesse país? (cidade ou lugar) *" style="display:none"></label>
 <div class="dates"><label>Data de ida *<input id="data-ida" name="Data de ida" type="date" required></label><label>Data de volta *<input id="data-volta" name="Data de volta" type="date" required></label></div>
@@ -160,6 +160,31 @@ const janelaPriv=document.getElementById('janela-privacidade');
 document.getElementById('abrir-privacidade').addEventListener('click',function(e){e.preventDefault();janelaPriv.showModal();});
 document.getElementById('fechar-privacidade').addEventListener('click',function(){janelaPriv.close();});
 updateSend();
+// Sugestões de cidades do mundo no campo de origem (OpenStreetMap)
+const origemEl=document.getElementById('origem');
+const cidadesEl=document.getElementById('cidades-origem');
+let origemTimer=null;
+origemEl.addEventListener('input',()=>{
+ clearTimeout(origemTimer);
+ const q=origemEl.value.trim();
+ if(q.length<2){cidadesEl.innerHTML='';return;}
+ origemTimer=setTimeout(async()=>{
+  try{
+   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&accept-language=pt&q='+encodeURIComponent(q));
+   const dados=await r.json();
+   const vistos=new Set();
+   cidadesEl.innerHTML=dados.map(d=>{
+    const a=d.address||{};
+    const cidade=a.city||a.town||a.village||a.municipality||d.name;
+    const pais=a.country||'';
+    const rotulo=cidade+(pais?', '+pais:'');
+    if(!cidade||vistos.has(rotulo))return '';
+    vistos.add(rotulo);
+    return '<option value="'+rotulo.replace(/"/g,'&quot;')+'">';
+   }).join('');
+  }catch(e){}
+ },350);
+});
 const FORMSPREE_ENDPOINT='https://formspree.io/f/xnpvzano';
 const statusEl=document.getElementById('form-status');
 function showStatus(type,text){statusEl.className='form-status '+type;statusEl.textContent=text;}
